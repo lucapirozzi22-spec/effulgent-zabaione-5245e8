@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Next Ponteggi – Pavimenti & Bagno di Qualità</title>
+    <style>
+      :root {
+        --cream: #f5f0eb;
+        --warm-white: #faf8f5;
+        --charcoal: #2c2c2c;
+        --taupe: #8c7b6b;
+        --gold: #c9a96e;
+        --light-gray: #e8e2db;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Georgia", serif;
+        background: var(--warm-white);
+        color: var(--charcoal);
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        background: rgba(250, 248, 245, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--light-gray);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 4rem;
+      }
+      .logo {
+        font-size: 1.4rem;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        color: var(--charcoal);
+        text-transform: uppercase;
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2.5rem;
+      }
+      nav ul a {
+        text-decoration: none;
+        font-family: "Arial", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--charcoal);
+        transition: color 0.3s;
+      }
+      nav ul a:hover {
+        color: var(--gold);
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        background: linear-gradient(
+            135deg,
+            rgba(44, 44, 44, 0.55) 0%,
+            rgba(140, 123, 107, 0.35) 100%
+          ),
+          url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600&q=80")
+            center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 0 8rem;
+        animation: fadeIn 1.4s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-tag {
+        font-family: "Arial", sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 3.8rem;
+        color: #fff;
+        line-height: 1.15;
+        max-width: 600px;
+        margin-bottom: 1.5rem;
+      }
+      .hero p {
+        font-family: "Arial", sans-serif;
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 480px;
+        line-height: 1.7;
+        margin-bottom: 2.5rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.9rem 2.4rem;
+        background: var(--gold);
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.3s, transform 0.2s;
+        cursor: pointer;
+        border: none;
+      }
+      .btn:hover {
+        background: #b8904f;
+        transform: translateY(-2px);
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 6rem 8rem;
+      }
+      .section-label {
+        font-family: "Arial", sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.8rem;
+      }
+      h2 {
+        font-size: 2.2rem;
+        color: var(--charcoal);
+        margin-bottom: 1.5rem;
+      }
+      .divider {
+        width: 50px;
+        height: 2px;
+        background: var(--gold);
+        margin: 1.2rem 0 2rem;
+      }
+
+      /* CHI SIAMO */
+      .about {
+        background: var(--cream);
+        display: flex;
+        gap: 5rem;
+        align-items: center;
+      }
+      .about-text {
+        flex: 1;
+      }
+      .about-text p {
+        font-family: "Arial", sans-serif;
+        font-size: 0.97rem;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 1rem;
+      }
+      .about-img {
+        flex: 1;
+      }
+      .about-img img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+      }
+
+      /* PRODOTTI - TAB SYSTEM */
+      .products {
+        background: var(--warm-white);
+      }
+      .products > p {
+        font-family: "Arial", sans-serif;
+        font-size: 0.97rem;
+        color: #666;
+        line-height: 1.7;
+        max-width: 700px;
+        margin-bottom: 2.5rem;
+      }
+
+      /* CATEGORY TABS */
+      .cat-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 3rem;
+      }
+      .cat-tab {
+        padding: 0.55rem 1.3rem;
+        border: 1px solid var(--light-gray);
+        background: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s;
+        color: var(--charcoal);
+      }
+      .cat-tab:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .cat-tab.active {
+        background: var(--gold);
+        color: #fff;
+        border-color: var(--gold);
+      }
+
+      /* CATEGORY PANEL */
+      .cat-panel {
+        display: none;
+      }
+      .cat-panel.active {
+        display: block;
+      }
+      .cat-header {
+        margin-bottom: 2.5rem;
+      }
+      .cat-header h3 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      .cat-header p {
+        font-family: "Arial", sans-serif;
+        font-size: 0.95rem;
+        color: #666;
+        line-height: 1.7;
+        max-width: 700px;
+      }
+      .cat-formats {
+        font-family: "Arial", sans-serif;
+        font-size: 0.82rem;
+        color: var(--taupe);
+        margin-top: 0.6rem;
+      }
+      .cat-formats strong {
+        color: var(--charcoal);
+      }
+
+      /* PRODOTTI GRID */
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+      .product-card {
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        transition: transform 0.3s;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+      .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+      }
+      .card-body {
+        padding: 1.3rem;
+      }
+      .card-body h4 {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+      }
+      .card-desc {
+        font-family: "Arial", sans-serif;
+        font-size: 0.84rem;
+        color: #777;
+        line-height: 1.55;
+        margin-bottom: 0.9rem;
+      }
+      .card-specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-bottom: 0.9rem;
+      }
+      .spec-badge {
+        font-family: "Arial", sans-serif;
+        font-size: 0.72rem;
+        padding: 0.25rem 0.6rem;
+        border: 1px solid var(--light-gray);
+        color: #666;
+        letter-spacing: 0.05em;
+      }
+      .spec-badge.scelta-1 {
+        border-color: #c9a96e;
+        color: #b8900f;
+        background: #fffbf4;
+      }
+      .spec-badge.scelta-2 {
+        border-color: #aaa;
+        color: #666;
+      }
+      .spec-badge.scelta-3 {
+        border-color: #ccc;
+        color: #999;
+      }
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--light-gray);
+      }
+      .price {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--gold);
+        font-family: "Arial", sans-serif;
+      }
+      .price-label {
+        font-size: 0.7rem;
+        color: #aaa;
+        font-family: "Arial", sans-serif;
+      }
+      .qty {
+        font-family: "Arial", sans-serif;
+        font-size: 0.78rem;
+        color: #888;
+      }
+
+      /* ANTISCIVOLO INFO BOX */
+      .info-box {
+        background: linear-gradient(135deg, #2c2c2c 0%, #3e3530 100%);
+        color: #fff;
+        padding: 1.5rem 2rem;
+        margin-bottom: 2.5rem;
+        border-left: 4px solid var(--gold);
+      }
+      .info-box h4 {
+        font-family: "Arial", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.6rem;
+      }
+      .info-box p {
+        font-family: "Arial", sans-serif;
+        font-size: 0.88rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .r-badge {
+        display: inline-block;
+        background: var(--gold);
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.1rem 0.5rem;
+        margin-right: 0.3rem;
+      }
+
+      /* SHOWROOM */
+      .showroom {
+        background: var(--charcoal);
+        color: #fff;
+      }
+      .showroom .section-label {
+        color: var(--gold);
+      }
+      .showroom h2 {
+        color: #fff;
+      }
+      .showroom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-top: 3rem;
+        align-items: start;
+      }
+      .info-block {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .info-item h4 {
+        font-family: "Arial", sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+      }
+      .info-item p,
+      .info-item a {
+        font-family: "Arial", sans-serif;
+        font-size: 0.97rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.7;
+        text-decoration: none;
+      }
+      .info-item a:hover {
+        color: var(--gold);
+      }
+      .showroom-img img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+      }
+      .orari-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.5rem;
+      }
+      .orari-table td {
+        font-family: "Arial", sans-serif;
+        font-size: 0.93rem;
+        padding: 0.4rem 0;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .orari-table td:first-child {
+        color: var(--gold);
+        width: 160px;
+      }
+
+      /* CONTATTI */
+      .contact {
+        background: var(--cream);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-top: 3rem;
+      }
+      .contact form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .contact input,
+      .contact textarea,
+      .contact select {
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--light-gray);
+        background: #fff;
+        font-family: "Arial", sans-serif;
+        font-size: 0.9rem;
+        color: var(--charcoal);
+        outline: none;
+        transition: border-color 0.3s;
+      }
+      .contact input:focus,
+      .contact textarea:focus,
+      .contact select:focus {
+        border-color: var(--gold);
+      }
+      .contact textarea {
+        height: 130px;
+        resize: vertical;
+      }
+      .gdpr {
+        font-family: "Arial", sans-serif;
+        font-size: 0.78rem;
+        color: #888;
+      }
+      .gdpr input {
+        width: auto;
+        margin-right: 0.4rem;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .contact-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+      .contact-info p {
+        font-family: "Arial", sans-serif;
+        font-size: 0.95rem;
+        color: #666;
+        line-height: 1.7;
+      }
+      .contact-info a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--charcoal);
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+        padding: 2rem;
+        font-family: "Arial", sans-serif;
+        font-size: 0.8rem;
+      }
+      footer span {
+        color: var(--gold);
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          padding: 1rem 2rem;
+        }
+        nav ul {
+          gap: 1.2rem;
+        }
+        .hero {
+          padding: 0 2.5rem;
+        }
+        .hero h1 {
+          font-size: 2.4rem;
+        }
+        section {
+          padding: 4rem 2.5rem;
+        }
+        .about {
+          flex-direction: column;
+        }
+        .showroom-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .products-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cat-tabs {
+          gap: 0.4rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="logo">Next<span>.</span>Ponteggi</div>
+      <ul>
+        <li><a href="#about">Chi siamo</a></li>
+        <li><a href="#products">Prodotti</a></li>
+        <li><a href="#showroom">Showroom</a></li>
+        <li><a href="#contact">Contatti</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag">Pavimenti &amp; Bagno di qualità</div>
+      <h1>Trasforma i tuoi spazi con stile</h1>
+      <p>
+        Grès porcellanato, pavimenti SPC e una vasta gamma di prodotti bagno.
+        Qualità italiana per ogni ambiente.
+      </p>
+      <a href="#contact" class="btn">Richiedi un preventivo</a>
+    </section>
+
+    <!-- CHI SIAMO -->
+    <section class="about" id="about">
+      <div class="about-text">
+        <div class="section-label">Chi siamo</div>
+        <h2>Passione per i materiali, cura per il dettaglio</h2>
+        <div class="divider"></div>
+        <p>
+          Next Ponteggi nasce dall'esperienza nel settore dei materiali edili e
+          dalla passione per il design d'interni. Offriamo soluzioni di
+          pavimentazione e rivestimento di alta qualità, selezionate tra i
+          migliori produttori italiani ed europei.
+        </p>
+        <p>
+          Il nostro showroom a Santarcangelo di Romagna è uno spazio dove i
+          clienti possono toccare con mano materiali, texture e finiture,
+          guidati da consulenti esperti pronti ad accompagnarli nella scelta
+          giusta.
+        </p>
+        <a href="#contact" class="btn" style="margin-top: 1rem"
+          >Vieni a trovarci</a
+        >
+      </div>
+      <div class="about-img">
+        <img
+          src="https://images.unsplash.com/photo-1616047006789-b7af5afb8c20?w=800&q=80"
+          alt="Showroom pavimenti"
+        />
+      </div>
+    </section>
+
+    <!-- PRODOTTI -->
+    <section class="products" id="products">
+      <div class="section-label">I nostri prodotti</div>
+      <h2>Grès Porcellanato – Alta qualità italiana</h2>
+      <div class="divider"></div>
+      <p>
+        Tutto il nostro grès porcellanato è di produzione italiana,
+        caratterizzato da elevata resistenza, bassa porosità e finiture di alta
+        qualità. Seleziona una categoria per scoprire i prodotti disponibili.
+      </p>
+
+      <!-- TABS -->
+      <div class="cat-tabs">
+        <div class="cat-tab active" onclick="showCat('legno')">
+          🌿 Effetto Legno
+        </div>
+        <div class="cat-tab" onclick="showCat('pietra')">🪨 Effetto Pietra</div>
+        <div class="cat-tab" onclick="showCat('marmo')">💎 Effetto Marmo</div>
+        <div class="cat-tab" onclick="showCat('resina')">⬛ Effetto Resina</div>
+        <div class="cat-tab" onclick="showCat('stock')">🏷️ Stock & Varie</div>
+        <div class="cat-tab" onclick="showCat('lastre')">📐 Lastre</div>
+        <div class="cat-tab" onclick="showCat('esterno')">🌤️ Esterno</div>
+      </div>
+
+      <!-- ======================== EFFETTO LEGNO ======================== -->
+      <div class="cat-panel active" id="cat-legno">
+        <div class="cat-header">
+          <h3>Effetto Legno</h3>
+          <p>
+            Il fascino caldo del legno con la durabilità e la facilità di
+            manutenzione del grès porcellanato. Ideale per soggiorni, camere da
+            letto e ambienti di design. Ogni pezzo riproduce fedelmente
+            venature, nodi e variazioni cromatiche del legno naturale.
+          </p>
+          <div class="cat-formats">
+            <strong>Formati disponibili:</strong> 20×60 cm · 22×90 cm · 20×120
+            cm · 30×120 cm
+          </div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618047-f30a0af01dd7?w=600&q=80"
+              alt="Gres effetto legno noce"
+            />
+            <div class="card-body">
+              <h4>Rovere Naturale Miele</h4>
+              <p class="card-desc">
+                Tonalità calde ambrate con venature longitudinali che richiamano
+                il rovere invecchiato. Finitura matt con effetto tattile.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">22×90 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 18,90</div>
+                </div>
+                <div class="qty">Disp. 145 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1562663474-6cbb3eaa4d14?w=600&q=80"
+              alt="Gres effetto legno grigio"
+            />
+            <div class="card-body">
+              <h4>Frassino Grigio Nordico</h4>
+              <p class="card-desc">
+                Toni freddi e contemporanei che simulano il frassino spazzolato.
+                Perfetto per ambienti in stile scandinavo o industrial.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">20×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 22,50</div>
+                </div>
+                <div class="qty">Disp. 98 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=600&q=80"
+              alt="Gres effetto legno chiaro"
+            />
+            <div class="card-body">
+              <h4>Pino Bianco Sbiancato</h4>
+              <p class="card-desc">
+                Effetto legno chiaro e luminoso, ideale per ampliare visivamente
+                gli spazi. Finitura satinata con leggero rilievo superficiale.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">20×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 11,00</div>
+                </div>
+                <div class="qty">Disp. 210 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80"
+              alt="Gres effetto legno scuro"
+            />
+            <div class="card-body">
+              <h4>Wengé Scuro Lux</h4>
+              <p class="card-desc">
+                Legno tropicale scuro e intenso con venature sottili. Dona
+                carattere e profondità agli ambienti. Effetto lucido levigato.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">30×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 26,00</div>
+                </div>
+                <div class="qty">Disp. 60 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80"
+              alt="Gres effetto legno vintage"
+            />
+            <div class="card-body">
+              <h4>Rovere Vintage Tabacco</h4>
+              <p class="card-desc">
+                Aspetto vissuto e autentico, con effetti di invecchiamento e
+                nodi marcati. Perfetto per un'atmosfera rustica e accogliente.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">22×90 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 13,50</div>
+                </div>
+                <div class="qty">Disp. 175 m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== EFFETTO PIETRA ======================== -->
+      <div class="cat-panel" id="cat-pietra">
+        <div class="cat-header">
+          <h3>Effetto Pietra</h3>
+          <p>
+            Riproduzioni fedeli delle più belle pietre naturali – ardesia,
+            travertino, basalto, quarzite – con la durabilità e facilità di
+            pulizia del grès porcellanato italiano. Perfetto per ambienti
+            classici e contemporanei.
+          </p>
+          <div class="cat-formats">
+            <strong>Formati disponibili:</strong> 30×60 · 60×60 · 60×120 · 90×90
+            · 120×120 cm
+          </div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80"
+              alt="Gres effetto pietra grigia"
+            />
+            <div class="card-body">
+              <h4>Ardesia Grigio Antracite</h4>
+              <p class="card-desc">
+                Superficie strutturata che riproduce l'ardesia naturale. Toni
+                antracite con riflessi blu-grigiastri. Finitura naturale mat.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 10 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 20,00</div>
+                </div>
+                <div class="qty">Disp. 130 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80"
+              alt="Gres effetto travertino"
+            />
+            <div class="card-body">
+              <h4>Travertino Romano Avorio</h4>
+              <p class="card-desc">
+                Calde tonalità avorio e beige con venature tipiche del
+                travertino. Effetto liscio con microporosità visive. Elegante e
+                senza tempo.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 28,00</div>
+                </div>
+                <div class="qty">Disp. 85 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80"
+              alt="Gres effetto basalto"
+            />
+            <div class="card-body">
+              <h4>Basalto Nero Vulcanico</h4>
+              <p class="card-desc">
+                Scuro e compatto come il basalto lavico. Finitura levigata con
+                leggere variazioni di grana. Di grande impatto visivo.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 10 mm</span>
+                <span class="spec-badge">90×90 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 32,00</div>
+                </div>
+                <div class="qty">Disp. 55 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80"
+              alt="Gres effetto quarzite"
+            />
+            <div class="card-body">
+              <h4>Quarzite Beige Sahara</h4>
+              <p class="card-desc">
+                Effetto quarzite con venature diagonali su fondo sabbia chiaro.
+                Luminoso e raffinato, ideale per open space e ambienti ampi.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 19,50</div>
+                </div>
+                <div class="qty">Disp. 190 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?w=600&q=80"
+              alt="Gres effetto pietra grigio chiaro"
+            />
+            <div class="card-body">
+              <h4>Pietra di Noto Grigio Perla</h4>
+              <p class="card-desc">
+                Ispirato alla pietra calcarea siciliana. Superficie finemente
+                lavorata con macchiature delicate su fondo grigio perla.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 10 mm</span>
+                <span class="spec-badge">120×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 35,00</div>
+                </div>
+                <div class="qty">Disp. 40 m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== EFFETTO MARMO ======================== -->
+      <div class="cat-panel" id="cat-marmo">
+        <div class="cat-header">
+          <h3>Effetto Marmo</h3>
+          <p>
+            L'eleganza del marmo naturale in grès porcellanato italiano. Zero
+            manutenzione, massima resa estetica. Venature stampate ad alta
+            definizione per un risultato indistinguibile dall'originale, con la
+            resistenza di un materiale tecnico.
+          </p>
+          <div class="cat-formats">
+            <strong>Formati disponibili:</strong> 60×60 · 60×120 · 90×90 ·
+            120×120 cm
+          </div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=600&q=80"
+              alt="Gres effetto marmo bianco"
+            />
+            <div class="card-body">
+              <h4>Calacatta Oro Lucido</h4>
+              <p class="card-desc">
+                Il classico calacatta con fondo bianco brillante e venature
+                dorate. Finitura lucida ad alto effetto specchio. Eleganza senza
+                eguali.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 34,00</div>
+                </div>
+                <div class="qty">Disp. 75 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80"
+              alt="Gres effetto marmo grigio"
+            />
+            <div class="card-body">
+              <h4>Grigio Bardiglio Satin</h4>
+              <p class="card-desc">
+                Venature grigio-blu su fondo grigio medio. Finitura satinata
+                contemporanea. Raffinato sia a pavimento che come rivestimento.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">120×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 38,00</div>
+                </div>
+                <div class="qty">Disp. 50 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80"
+              alt="Gres effetto marmo beige"
+            />
+            <div class="card-body">
+              <h4>Botticino Classico Nat.</h4>
+              <p class="card-desc">
+                Caldo beige rosato con venature sottili e macchiature tipiche
+                del Botticino bresciano. Finitura naturale opaca.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 16,00</div>
+                </div>
+                <div class="qty">Disp. 160 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80"
+              alt="Gres effetto marmo nero"
+            />
+            <div class="card-body">
+              <h4>Marquinia Black Lux</h4>
+              <p class="card-desc">
+                Fondo nero intenso con venature bianche brillanti. Effetto
+                lucido a specchio. Ideale per bagni e ambienti di design
+                contemporaneo.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">90×90 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 36,00</div>
+                </div>
+                <div class="qty">Disp. 45 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1560185008-a33f5e7db288?w=600&q=80"
+              alt="Gres effetto marmo rosa"
+            />
+            <div class="card-body">
+              <h4>Rosa Portogallo Sat.</h4>
+              <p class="card-desc">
+                Delicate sfumature rosa antico con venature grigiastre. Finitura
+                satinata elegante. Perfetto per ambienti dallo stile romantico o
+                classico.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 14,00</div>
+                </div>
+                <div class="qty">Disp. 120 m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== EFFETTO RESINA ======================== -->
+      <div class="cat-panel" id="cat-resina">
+        <div class="cat-header">
+          <h3>Effetto Resina</h3>
+          <p>
+            Il look minimalista e continuo della resina, senza i costi e i
+            problemi di manutenzione del cemento o della resina vera. Superfici
+            lisce, uniformi e moderne. Ideale per chi ama il design
+            contemporaneo, lo stile loft e gli open space.
+          </p>
+          <div class="cat-formats">
+            <strong>Formati disponibili:</strong> 60×60 · 60×120 · 90×90 ·
+            120×120 cm
+          </div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80"
+              alt="Gres effetto resina grigio"
+            />
+            <div class="card-body">
+              <h4>Cemento Grigio Medio Nat.</h4>
+              <p class="card-desc">
+                Grigio cemento uniforme con lievi sfumature e microeffetti
+                superficiali. Finitura naturale opaca. Il classico dell'effetto
+                resina.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 24,00</div>
+                </div>
+                <div class="qty">Disp. 110 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1560185127-6a6a8a76eb28?w=600&q=80"
+              alt="Gres effetto resina beige"
+            />
+            <div class="card-body">
+              <h4>Micro-cemento Sabbia Caldo</h4>
+              <p class="card-desc">
+                Tono sabbia caldo con effetto micro-cemento. Superficie
+                finemente strutturata. Crea ambienti accoglienti e
+                contemporanei.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">120×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 30,00</div>
+                </div>
+                <div class="qty">Disp. 65 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+              alt="Gres effetto resina antracite"
+            />
+            <div class="card-body">
+              <h4>Resina Antracite Loft</h4>
+              <p class="card-desc">
+                Grigio antracite intenso con superficie semilevigata. Perfetto
+                per ambienti industrial, loft e spazi commerciali di design.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 10 mm</span>
+                <span class="spec-badge">90×90 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 28,00</div>
+                </div>
+                <div class="qty">Disp. 80 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80"
+              alt="Gres effetto resina bianco"
+            />
+            <div class="card-body">
+              <h4>Bianco Assoluto Cemento</h4>
+              <p class="card-desc">
+                Fondo bianco ghiaccio con effetto cemento levigato. Luminoso,
+                pulito, minimalista. Amplia visivamente gli spazi.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 15,00</div>
+                </div>
+                <div class="qty">Disp. 200 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80"
+              alt="Gres effetto resina tortora"
+            />
+            <div class="card-body">
+              <h4>Tortora Warm Gloss</h4>
+              <p class="card-desc">
+                Resina tortora calda con finitura semilucidata. Superfici
+                eleganti e accoglienti, adatte a bagni e soggiorni moderni.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 26,00</div>
+                </div>
+                <div class="qty">Disp. 90 m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== STOCK & VARIE ======================== -->
+      <div class="cat-panel" id="cat-stock">
+        <div class="cat-header">
+          <h3>Stock & Varie</h3>
+          <p>
+            Prodotti di alta qualità italiana disponibili in quantità limitata a
+            prezzi vantaggiosi. Si tratta di fine serie, lotti di rimanenza o
+            partite speciali. Ottima opportunità per chi vuole qualità a costi
+            ridotti. Disponibilità soggetta a variazioni.
+          </p>
+          <div class="cat-formats">
+            <strong>Formati variabili:</strong> dipende dal lotto disponibile
+          </div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80"
+              alt="Stock gres misto"
+            />
+            <div class="card-body">
+              <h4>Fine Serie Pietra Grigia</h4>
+              <p class="card-desc">
+                Residuo di serie effetto pietra grigio antracite. Ottima
+                qualità, ideale per piccoli ambienti o integrazioni.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 9,90</div>
+                </div>
+                <div class="qty">Disp. 35 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80"
+              alt="Stock marmo bianco"
+            />
+            <div class="card-body">
+              <h4>Lotto Speciale Marmo Bianco</h4>
+              <p class="card-desc">
+                Partita in arrivo: effetto marmo bianco con venature grigie.
+                Qualità di prima scelta a prezzo stock.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 14,00</div>
+                </div>
+                <div class="qty">Disp. 90 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618047-f30a0af01dd7?w=600&q=80"
+              alt="Stock legno chiaro"
+            />
+            <div class="card-body">
+              <h4>Rimanenza Legno Naturale</h4>
+              <p class="card-desc">
+                Effetto legno chiaro naturale, fine serie. Colori neutri e
+                versatili, adatti a vari stili d'arredo.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">20×90 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 7,50</div>
+                </div>
+                <div class="qty">Disp. 150 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80"
+              alt="Stock resina grigia"
+            />
+            <div class="card-body">
+              <h4>Stock Cemento Grigio Chiaro</h4>
+              <p class="card-desc">
+                Grigio cemento tono medio-chiaro, fine serie di qualità.
+                Perfetto per progetti su metrature importanti a costo ridotto.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 10,50</div>
+                </div>
+                <div class="qty">Disp. 240 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80"
+              alt="Stock travertino beige"
+            />
+            <div class="card-body">
+              <h4>Rimanenza Travertino Beige</h4>
+              <p class="card-desc">
+                Fine serie travertino beige caldo. Ottima resa estetica a prezzo
+                promozionale. Quantità limitata.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-3">3ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">30×60 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 6,00</div>
+                </div>
+                <div class="qty">Disp. 55 m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== LASTRE ======================== -->
+      <div class="cat-panel" id="cat-lastre">
+        <div class="cat-header">
+          <h3>Lastre in Grès Porcellanato</h3>
+          <p>
+            Grandi formati per superfici continue e di grande impatto visivo. Le
+            lastre in grès italiano sono disponibili in spessori sottili:
+            perfette per rivestire pareti, top cucina, banconi, scale e
+            pavimenti di design. Pochissime fughe, massima pulizia visiva.
+          </p>
+          <div class="cat-formats">
+            <strong>Formato standard:</strong> 120×280 cm &nbsp;|&nbsp;
+            <strong>Spessori:</strong> 6 mm (leggero, per rivestimenti e top) ·
+            9,5 mm (pavimento e rivestimento)
+          </div>
+        </div>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=600&q=80"
+              alt="Lastra gres effetto marmo"
+            />
+            <div class="card-body">
+              <h4>Lastra Calacatta Bianco Oro</h4>
+              <p class="card-desc">
+                Lastra in grès effetto marmo calacatta bianco con venature
+                dorate. Ideale per top cucina, rivestimenti bagno e pareti di
+                pregio.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 6 mm</span>
+                <span class="spec-badge">120×280 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 55,00</div>
+                </div>
+                <div class="qty">Disp. 20 lastre</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80"
+              alt="Lastra gres effetto resina"
+            />
+            <div class="card-body">
+              <h4>Lastra Cemento Grafite</h4>
+              <p class="card-desc">
+                Grande formato effetto cemento grafite. Uniforme e d'impatto,
+                perfetta per rivestimenti continui in ambienti moderni e
+                minimalisti.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">120×280 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 48,00</div>
+                </div>
+                <div class="qty">Disp. 15 lastre</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80"
+              alt="Lastra gres effetto pietra"
+            />
+            <div class="card-body">
+              <h4>Lastra Quarzo Avorio Satinato</h4>
+              <p class="card-desc">
+                Effetto quarzo avorio chiaro con finitura satinata. Elegante e
+                luminosa. Perfetta per top bagno, scale e rivestimenti
+                wall-to-wall.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 6 mm</span>
+                <span class="spec-badge">120×280 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 52,00</div>
+                </div>
+                <div class="qty">Disp. 12 lastre</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80"
+              alt="Lastra gres nero"
+            />
+            <div class="card-body">
+              <h4>Lastra Marquinia Nero Lux</h4>
+              <p class="card-desc">
+                Nero assoluto con venature bianche in grande formato. Di grande
+                effetto scenografico. Per chi vuole osare con stile.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 6 mm</span>
+                <span class="spec-badge">120×280 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 60,00</div>
+                </div>
+                <div class="qty">Disp. 10 lastre</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80"
+              alt="Lastra gres beige"
+            />
+            <div class="card-body">
+              <h4>Lastra Sabbia Desert Matt</h4>
+              <p class="card-desc">
+                Tonalità sabbia calda con finitura opaca. Effetto naturale e
+                morbido. Ottima per cucine, living e ambienti wellness.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-2">2ª Scelta</span>
+                <span class="spec-badge">Rettificato</span>
+                <span class="spec-badge">Sp. 9,5 mm</span>
+                <span class="spec-badge">120×280 cm</span>
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 39,00</div>
+                </div>
+                <div class="qty">Disp. 18 lastre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== ESTERNO ======================== -->
+      <div class="cat-panel" id="cat-esterno">
+        <div class="cat-header">
+          <h3>Esterno</h3>
+          <p>
+            Grès porcellanato italiano specificamente progettato per l'uso in
+            ambienti esterni: terrazze, giardini, bordi piscina, vialetti e
+            portici. Resistente al gelo, alle escursioni termiche e all'usura
+            atmosferica.
+          </p>
+          <div class="cat-formats">
+            <strong>Formati disponibili:</strong> 30×60 · 60×60 · 60×120 · 90×90
+            cm — Spessori da 9 a 20 mm
+          </div>
+        </div>
+
+        <!-- INFO BOX ANTISCIVOLO -->
+        <div class="info-box">
+          <h4>🛡️ Cosa significa R10 e R11?</h4>
+          <p>
+            La certificazione <span class="r-badge">R10</span> e
+            <span class="r-badge">R11</span> indica il grado di resistenza allo
+            scivolamento della piastrella, testato secondo la norma
+            internazionale DIN. Più alto è il numero, più la superficie è
+            antiscivolo: <br /><br />
+            <strong>R10</strong> — Ottima aderenza anche con scarpe bagnate.
+            Ideale per terrazze coperte, portici e balconi riparati.<br />
+            <strong>R11</strong> — Aderenza superiore, indicata per esterni
+            scoperti, vialetti, giardini e zone esposte a pioggia diretta.<br /><br />
+            Tutti i nostri prodotti da esterno sono certificati R10 o R11,
+            garantendo sicurezza per tutta la famiglia in qualsiasi condizione
+            atmosferica.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
+              alt="Gres esterno pietra"
+            />
+            <div class="card-body">
+              <h4>Outdoor Pietra Grigia R11</h4>
+              <p class="card-desc">
+                Effetto pietra naturale grigio medio per esterno. Superficie
+                strutturata e ruvida per massima sicurezza su terrazze e
+                giardini scoperti.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 20 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+                <span
+                  class="spec-badge"
+                  style="border-color: #4a9a5e; color: #2d7a40"
+                  >R11 ✓</span
+                >
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 22,00</div>
+                </div>
+                <div class="qty">Disp. 180 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80"
+              alt="Gres esterno ardesia"
+            />
+            <div class="card-body">
+              <h4>Outdoor Ardesia Antracite R11</h4>
+              <p class="card-desc">
+                Ardesia scura per esterni con superficie naturale antiscivolo.
+                Elegante, resistente al gelo e alle macchie. Perfetta per
+                vialetti e portici.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 20 mm</span>
+                <span class="spec-badge">60×60 cm</span>
+                <span
+                  class="spec-badge"
+                  style="border-color: #4a9a5e; color: #2d7a40"
+                  >R11 ✓</span
+                >
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 25,00</div>
+                </div>
+                <div class="qty">Disp. 140 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1589834390005-5d4fb9bf3d32?w=600&q=80"
+              alt="Gres esterno beige"
+            />
+            <div class="card-body">
+              <h4>Outdoor Travertino Beige R10</h4>
+              <p class="card-desc">
+                Effetto travertino caldo per terrazze coperte e porticati.
+                Aspetto elegante e naturale, finitura R10 per superfici
+                riparate.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 9 mm</span>
+                <span class="spec-badge">60×120 cm</span>
+                <span
+                  class="spec-badge"
+                  style="border-color: #c9a96e; color: #b8900f"
+                  >R10 ✓</span
+                >
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 20,00</div>
+                </div>
+                <div class="qty">Disp. 95 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80"
+              alt="Gres esterno effetto legno"
+            />
+            <div class="card-body">
+              <h4>Outdoor Legno Teak R10</h4>
+              <p class="card-desc">
+                Grès effetto teak naturale per terrazze. Caldo e raffinato come
+                il legno, senza le problematiche di manutenzione. Antiscivolo
+                R10.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 20 mm</span>
+                <span class="spec-badge">30×120 cm</span>
+                <span
+                  class="spec-badge"
+                  style="border-color: #c9a96e; color: #b8900f"
+                  >R10 ✓</span
+                >
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 28,00</div>
+                </div>
+                <div class="qty">Disp. 75 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <img
+              src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80"
+              alt="Gres esterno nero"
+            />
+            <div class="card-body">
+              <h4>Outdoor Lava Nera R11</h4>
+              <p class="card-desc">
+                Basalto vulcanico scuro per esterni moderni e di impatto.
+                Massima resistenza a gelo, UV e traffico pedonale intenso.
+              </p>
+              <div class="card-specs">
+                <span class="spec-badge scelta-1">1ª Scelta</span>
+                <span class="spec-badge">Non rettificato</span>
+                <span class="spec-badge">Sp. 20 mm</span>
+                <span class="spec-badge">90×90 cm</span>
+                <span
+                  class="spec-badge"
+                  style="border-color: #4a9a5e; color: #2d7a40"
+                  >R11 ✓</span
+                >
+              </div>
+              <div class="card-footer">
+                <div>
+                  <div class="price-label">Prezzo al m²</div>
+                  <div class="price">€ 32,00</div>
+                </div>
+                <div class="qty">Disp. 60 m²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWROOM -->
+    <section class="showroom" id="showroom">
+      <div class="section-label">Dove siamo</div>
+      <h2>Il nostro Showroom</h2>
+      <div class="divider"></div>
+      <div class="showroom-grid">
+        <div class="info-block">
+          <div class="info-item">
+            <h4>Indirizzo</h4>
+            <p>
+              Via Giacomo Matteotti 14<br />47822 Santarcangelo di Romagna (RN)
+            </p>
+          </div>
+          <div class="info-item">
+            <h4>Telefono</h4>
+            <a href="tel:+393994320181">+39 399 432 0181</a>
+          </div>
+          <div class="info-item">
+            <h4>Email</h4>
+            <a href="mailto:lucapirozzi22@gmail.com">lucapirozzi22@gmail.com</a>
+          </div>
+          <div class="info-item">
+            <h4>Orari di apertura</h4>
+            <table class="orari-table">
+              <tr>
+                <td>Lunedì – Venerdì</td>
+                <td>Su appuntamento</td>
+              </tr>
+              <tr>
+                <td>Sabato</td>
+                <td>9:00 – 13:00 &nbsp;|&nbsp; 14:30 – 17:00</td>
+              </tr>
+              <tr>
+                <td>Domenica</td>
+                <td>Chiuso</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="showroom-img">
+          <img
+            src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80"
+            alt="Interno showroom"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="contact" id="contact">
+      <div class="section-label">Contatti</div>
+      <h2>Richiedi un preventivo</h2>
+      <div class="divider"></div>
+      <div class="contact-grid">
+        <form onsubmit="handleSubmit(event)">
+          <input type="text" placeholder="Nome e Cognome *" required />
+          <input type="email" placeholder="Email *" required />
+          <input type="tel" placeholder="Telefono" />
+          <select>
+            <option value="" disabled selected>Tipo di interesse</option>
+            <option>Grès Porcellanato – Effetto Legno</option>
+            <option>Grès Porcellanato – Effetto Pietra</option>
+            <option>Grès Porcellanato – Effetto Marmo</option>
+            <option>Grès Porcellanato – Effetto Resina</option>
+            <option>Grès Porcellanato – Stock & Varie</option>
+            <option>Grès Porcellanato – Lastre</option>
+            <option>Grès Porcellanato – Esterno</option>
+            <option>Pavimenti SPC</option>
+            <option>Arredo Bagno</option>
+            <option>Altro</option>
+          </select>
+          <textarea placeholder="Descrivi il tuo progetto..."></textarea>
+          <label class="gdpr"
+            ><input type="checkbox" required /> Ho letto e accetto la
+            <a href="#" style="color: var(--gold)">Privacy Policy</a> ai sensi
+            del GDPR.</label
+          >
+          <button type="submit" class="btn">Invia richiesta</button>
+        </form>
+        <div class="contact-info">
+          <div>
+            <h3>Siamo qui per te</h3>
+            <p>
+              Contattaci per un sopralluogo, una consulenza o per visitare il
+              nostro showroom. Ti risponderemo nel più breve tempo possibile.
+            </p>
+          </div>
+          <div>
+            <p>
+              <strong>📞</strong>
+              <a href="tel:+393994320181">+39 399 432 0181</a>
+            </p>
+            <p>
+              <strong>✉️</strong>
+              <a href="mailto:lucapirozzi22@gmail.com"
+                >lucapirozzi22@gmail.com</a
+              >
+            </p>
+            <p>
+              <strong>📍</strong> Via Giacomo Matteotti 14, Santarcangelo di
+              Romagna
+            </p>
+          </div>
+          <div>
+            <p style="font-size: 0.88rem; color: #888">
+              Lunedì–Venerdì: su appuntamento<br />Sabato: 9:00–13:00 /
+              14:30–17:00
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2025 <span>Next Ponteggi</span> – Via Giacomo Matteotti 14,
+        Santarcangelo di Romagna &nbsp;|&nbsp; P.IVA: [da inserire]
+        &nbsp;|&nbsp; <a href="#" style="color: var(--gold)">Privacy Policy</a>
+      </p>
+    </footer>
+
+    <script>
+      function showCat(id) {
+        document
+          .querySelectorAll(".cat-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".cat-tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("cat-" + id).classList.add("active");
+        event.target.classList.add("active");
+      }
+      function handleSubmit(e) {
+        e.preventDefault();
+        alert("Grazie per la tua richiesta! Ti contatteremo al più presto.");
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>
